@@ -57,7 +57,7 @@ jobs:
           repository_url=$(terraform -chdir=infrastructure/registry output -raw repository_url)
           echo "REPOSITORY_URL=$repository_url" >> "$GITHUB_ENV"
 
-      - name:
+      - name: Build and push the image
         run: |
           registry="${REPOSITORY_URL%%/*}"
           image_uri="$REPOSITORY_URL:$GITHUB_SHA"
