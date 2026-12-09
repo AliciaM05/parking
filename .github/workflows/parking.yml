@@ -61,7 +61,7 @@ jobs:
           registry="${REPOSITORY_URL%%/*}"
           image_uri="$REPOSITORY_URL:$GITHUB_SHA"
           aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin "$registry"
-          docker buildx build --platform linux/amd64 --tag "$image-uri" --push .
+          docker buildx build --platform linux/amd64 --tag "$image_uri" --push .
           echo "TF_VAR_image_uri=$image_uri" >> "$GITHUB_ENV"
 
       - name: Deploy to EC2
