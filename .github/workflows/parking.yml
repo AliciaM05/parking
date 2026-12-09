@@ -67,8 +67,8 @@ jobs:
 
       - name: Deploy to EC2
         run: |
-          terraform -chdir=infrastructure/registry init -input=False -backend-config="bucket=$TF_STATE_BUCKET"        
-          terraform -chdir=infrastructure/registry plan -input=False -out=service.tfplan        
-          terraform -chdir=infrastructure/registry apply -input=False service-tfplan        
+          terraform -chdir=infrastructure/service init -input=False -backend-config="bucket=$TF_STATE_BUCKET"        
+          terraform -chdir=infrastructure/service plan -input=False -out=service.tfplan        
+          terraform -chdir=infrastructure/service apply -input=False service-tfplan        
         
         
